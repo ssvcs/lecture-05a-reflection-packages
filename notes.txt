@@ -63,7 +63,7 @@ Topic: Behavioral Polymorphism via Interfaces
 
 _______________________________________________________________________________
 
-[ CODE GUIDE: 01-OOP ]
+[ CODE GUIDE: 02-ReflectionBasics ]
 
 File: week5a/02-ReflectionBasics/main.go
 
@@ -86,5 +86,134 @@ File: week5a/02-ReflectionBasics/main.go
   - "Reflection is never clear."
   - If you can solve it with an Interface, do it.
   - Save reflection for when you truly don't know the type (JSON/SQL libraries).
+
+_______________________________________________________________________________
+
+[ CODE GUIDE: 03-ReflectionMutation ]
+
+File: week5a/03-ReflectionMutation/main.go
+
+* THE GOLDEN RULE: SETTABILITY
+  - To modify a value, reflection must have access to the original memory.
+  - You MUST pass a pointer: `UpdateStruct(&p)`.
+  - Inside reflection, use `.Elem()` to "tunnel" through the pointer to the
+    underlying value.
+
+* KEY METHODS:
+  - .FieldByName("Name"): Finds a struct field by its string name.
+  - .IsValid(): Checks if the field actually exists (prevents crashes).
+  - .CanSet(): Confirms the field is exported (Public) and settable.
+  - .SetInt() / .SetString(): The "Type-Specific" injectors.
+
+* WHY IS THIS DANGEROUS?
+  1. NO TYPE SAFETY: The compiler can't help you. If you typo a field name
+     (e.g., "Leval" instead of "Level"), the code fails at RUNTIME.
+  2. PERFORMANCE: Reflection is significantly slower than direct assignment.
+  3. READABILITY: It obscures what the code is actually doing.
+
+* BEST PRACTICE:
+  - Only use this for generic libraries (like JSON encoders or ORMs).
+  - If you know the struct type, use a standard pointer assignment: `p.Level = 9001`.
+_______________________________________________________________________________
+
+[ CODE GUIDE: 04-Functions ]
+
+File: week5a/04-Functions/main.go
+
+* ANONYMOUS FUNCTIONS (Closures)
+  - Functions without a name. Useful for "one-off" logic.
+  - Closures "capture" variables from their surrounding scope (lexical scoping).
+
+* FUNCTIONS RETURNING FUNCTIONS
+  - Allows for "Function Factories" or "Middleware."
+  - Pattern: `func Factory() func() { ... }`
+  - Useful for: Timing, logging wrappers, or setting up specific configurations.
+
+* VARIADIC FUNCTIONS (...)
+  - Accepts zero or more arguments of a specific type.
+  - Inside the function, the parameter acts as a SLICE.
+  - Syntax: `func Name(params ...string)`
+
+* DEFER (The Cleanup King)
+  - Schedules a function call to run immediately AFTER the surrounding
+    function returns.
+  - Key use cases: Closing file handles, unlocking mutexes, stopping timers.
+  - LIFO Order: If you have multiple defers, they run in Last-In-First-Out order.
+
+* DESIGN PATTERN: The "Timing Wrapper"
+  - By deferring a function returned by a factory, you create a perfect
+    "sandwich" of logic around your code (Start -> Logic -> End).
+_______________________________________________________________________________
+
+[ CODE GUIDE: 05-BubbleTea ]
+
+File: week5a/05-BubbleTea/main.go
+
+* THE ELM ARCHITECTURE (MVU)
+  - MODEL:  The "Source of Truth" (Your struct). Holds the current state.
+  - UPDATE: The "Brain." Processes events (tea.Msg) and modifies the Model.
+  - VIEW:   The "Artist." Renders the Model into a single, static string.
+
+* KEY GO TECHNIQUES IN THE DEMO:
+  - SETS VIA MAPS: Using `map[int]struct{}` is the idiomatic way to track
+    selections. The empty struct{} occupies 0 bytes of memory.
+  - TYPE SWITCHING: `switch msg := msg.(type)` is used to identify if the
+    incoming message is a key press, a window resize, or a timer tick.
+  - STRING BUILDING: We use `fmt.Sprintf` to "construct" the UI.
+    Warning: NEVER use `fmt.Printf` inside a View function; it will
+    corrupt the framework's rendering engine.
+
+* INTERFACE IMPLEMENTATION:
+  - To be a "Bubble Tea Program," your model MUST implement the tea.Model
+    interface by defining: Init(), Update(), and View().
+
+* RUNTIME ENVIRONMENT:
+  - TTY REQUIRED: This code captures "raw" keyboard input. It must be run
+    in a real terminal (iTerm, PowerShell, Bash), not a "dumb" IDE console.
+
+[ BUBBLE TEA TROUBLESHOOTING ]
+
+* "Multiple-value fmt.Printf in single-value context":
+  - Printf returns (n int, err error).
+  - View() expects only (string).
+  - Always use Sprintf to return the string to the framework.
+
+* "Open /dev/tty: device not configured":
+  - Your IDE's run window isn't a "real" terminal.
+  - Solution: Run via `go run main.go` in your system's native terminal.
+_______________________________________________________________________________
+
+[ CODE GUIDE: 06-Cobra ]
+
+File: week5a/06-Cobra/main.go
+
+* THE COMMAND TREE HIERARCHY
+  - Cobra organizes CLIs into a tree: Root -> Sub-commands -> Children.
+  - Example: `lab (root) > project (sub) > create (child)`.
+  - This structure promotes discovery via the auto-generated `--help` menus.
+
+* FLAGS: PERSISTENT vs. LOCAL
+  - PERSISTENT: Defined on a parent, available to all children (e.g., `--verbose`).
+  - LOCAL: Defined on a specific command, only available there (e.g., `--force`
+    on the cleanup command).
+  - Flags use pointers (e.g., `&verbose`) so the library can update your
+    local variables directly during parsing.
+
+* ARGUMENT VALIDATION
+  - `cobra.ExactArgs(1)`: Built-in safety that ensures the user provided
+    the required input before any logic executes.
+  - Using `RunE` instead of `Run` allows your logic to return a standard Go
+    `error`. Cobra catches this and prints it cleanly to the user.
+
+* SYSTEM INTERACTION (The "Real Work")
+  - `os.Mkdir`: Creates physical directories with Unix permissions (0755).
+  - `os.WriteFile`: Generates source code files programmatically.
+  - `os.RemoveAll`: A powerful, destructive tool. The demo uses a "Safety
+    Trigger" pattern (requiring `--force`) to prevent accidental data loss.
+
+* KEY TAKEAWAY: CLI UX
+  - Professional Go tools aren't just scripts; they provide feedback,
+    validation, and help menus. Cobra handles the "plumbing" so you can
+    focus on the "business logic" in the Run functions.
 
 _______________________________________________________________________________

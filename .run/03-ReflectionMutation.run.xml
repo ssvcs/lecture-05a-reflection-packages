@@ -1,6 +1,6 @@
 <component name="ProjectRunConfigurationManager">
   <configuration default="false" name="03-ReflectionMutation" type="GoApplicationRunConfiguration" factoryName="Go Application">
-    <module name="05a-ReflectionFunctions" />
+    <module name="05a-ReflectionPackages" />
     <working_directory value="$PROJECT_DIR$" />
     <kind value="FILE" />
     <package value="05a-ReflectionFunctions" />

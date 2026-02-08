@@ -1,0 +1,12 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="06-Cobra create" type="GoApplicationRunConfiguration" factoryName="Go Application">
+    <module name="05a-ReflectionPackages" />
+    <working_directory value="$PROJECT_DIR$/week5a/06-Cobra" />
+    <parameters value="project create MyNewLab --verbose --user Gopher" />
+    <kind value="DIRECTORY" />
+    <package value="05a-ReflectionFunctions" />
+    <directory value="$PROJECT_DIR$/week5a/06-Cobra" />
+    <filePath value="$PROJECT_DIR$/week5a/09-Cobra/main.go" />
+    <method v="2" />
+  </configuration>
+</component>

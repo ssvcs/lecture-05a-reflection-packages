@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/05a-ReflectionFunctions.iml" filepath="$PROJECT_DIR$/.idea/05a-ReflectionFunctions.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/05a-ReflectionPackages.iml" filepath="$PROJECT_DIR$/.idea/05a-ReflectionPackages.iml" />
     </modules>
   </component>
 </project>

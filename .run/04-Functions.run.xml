@@ -1,0 +1,11 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="04-Functions" type="GoApplicationRunConfiguration" factoryName="Go Application">
+    <module name="05a-ReflectionPackages" />
+    <working_directory value="$PROJECT_DIR$" />
+    <kind value="DIRECTORY" />
+    <package value="05a-ReflectionFunctions" />
+    <directory value="$PROJECT_DIR$/week5a/04-Functions" />
+    <filePath value="$PROJECT_DIR$/week5a/04-Functions/main.go" />
+    <method v="2" />
+  </configuration>
+</component>
