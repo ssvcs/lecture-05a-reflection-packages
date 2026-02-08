@@ -1,0 +1,90 @@
+===============================================================================
+  CSCI-541/641: Go | Week 5a Lecture Notes | Reflection, Functions
+===============================================================================⠀⠀
+        _________________________
+       (, ______________________ )
+       | |                      ||
+       | |          @@@@        ||            @@@@
+       | |        @@@@@@@       ||          @@@@@@@
+       | |         @@ - -       ||          - @@@@
+       | |          @  c/       ||         '_ @@@
+       | |        _@| |_        ||         __\@ \@
+       | |       ( \ )/_\ /_    ||  _\\  (/ ) @\_/)
+       | |        \ \|) / \)    ||   |(__/ /     /|
+       | |        |\_/ ( -/     ||    \___/ ----/_|
+       | |        /     \       ||       ,:   '(
+       | |       :    _/|       ||       |:     \
+       | |       :      |       ||       |:      )
+       | |       :      |       ||       |:      |
+       | |_______'____,_|_______||       |_____,_|
+   .---('________________________)--.     |   / (
+   |____          __________       _|     |  /\  )
+    |___|   -o-  |       |__|  -o- |      (  \| /
+    |___|   -o-  |       |__|  -o- |      |  /'=.
+   b'ger|________|       |__|______|      '=>/  \
+                                         /  \ /|/
+                                       ,___/|
+
+_______________________________________________________________________________
+
+[ CODE GUIDE: 01-OOP ]
+
+Files:
+├── main.go               # The Driver (Polymorphic Checkout Line)
+└── payments/             # The "Package" providing OOP behaviors
+    ├── payer.go          # The INTERFACE: Shared "Contract"
+    ├── creditcard.go     # Implementation A: Card logic
+    ├── paypal.go         # Implementation B: API/Email logic
+    ├── crypto.go         # Implementation C: Blockchain logic
+    └── giftcard.go       # Implementation D: State-based logic
+
+Topic: Behavioral Polymorphism via Interfaces
+
+* INTERFACE AS CONTRACT
+  - Instead of inheriting from a "Base Class," Go types satisfy an interface
+    simply by implementing its methods (Implicit Satisfaction/Duck Typing).
+  - The `Payer` interface defines the behavior `Pay(amount float64) error`.
+
+* ENCAPSULATION & DIVERSITY
+  - `CreditCard`, `PayPal`, `Crypto`, and `GiftCard` all have radically
+    different internal state (CVVs vs. Wallet Addresses vs. Emails).
+  - The "Caller" (ProcessTransaction) is decoupled from these details.
+
+* POLYMORPHISM IN ACTION
+  - A slice of an interface type `[]payments.Payer` can store any concrete
+    struct that satisfies the contract.
+  - This allows a uniform "Checkout Line" where every item is processed
+    identically despite having unique underlying logic.
+
+* ERROR HANDLING IN INTERFACES
+  - Interfaces don't just pass data; they pass state and results.
+  - The `GiftCard` implementation demonstrates logic-based failures
+    (insufficient balance) that the interface propagates back to the driver.
+
+_______________________________________________________________________________
+
+[ CODE GUIDE: 01-OOP ]
+
+File: week5a/02-ReflectionBasics/main.go
+
+* THE REFLECTION PIPELINE
+  Interface{}  --->  reflect.Type  (Metadata/Names)
+               --->  reflect.Value (Actual Data)
+
+* TYPE vs. KIND
+  - TYPE: The specific name given by the developer (e.g., "SecretAgent").
+  - KIND: The structural "DNA" of the object (e.g., "struct").
+  - RULE: Always check .Kind() before calling specific methods like .NumField()
+    or .MapKeys() to avoid runtime crashes.
+
+* THE "UNHOLY TRINITY" OF DISADVANTAGES
+  1. READABILITY: Code intent is obscured by meta-programming syntax.
+  2. PERFORMANCE: Bypasses compiler optimizations; requires heavy lookup.
+  3. STABILITY: Errors move from "Build-time" (Compiler) to "Run-time" (Panic).
+
+* THE VERDICT
+  - "Reflection is never clear."
+  - If you can solve it with an Interface, do it.
+  - Save reflection for when you truly don't know the type (JSON/SQL libraries).
+
+_______________________________________________________________________________

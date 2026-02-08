@@ -1,0 +1,12 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="04-BubbleTea" type="GoApplicationRunConfiguration" factoryName="Go Application">
+    <module name="05a-ReflectionFunctions" />
+    <working_directory value="$PROJECT_DIR$" />
+    <kind value="FILE" />
+    <package value="05a-ReflectionFunctions" />
+    <directory value="$PROJECT_DIR$" />
+    <filePath value="$PROJECT_DIR$/week5a/04-BubbleTea/main.go" />
+    <pty_enabled value="true" />
+    <method v="2" />
+  </configuration>
+</component>
